@@ -3,6 +3,29 @@ There are two distinct components:
 1. The dataset, generated from scratch by retrieving the documents from HUDOC,
 2. The predictions, obtained by training several algorithms on the dataset
 
+# Fast guide
+
+
+For Windows, please prepend `docker run` commands with `winpty`.
+
+1. Open a folder where the experiments will be replicated.
+2. `ECHR_FOLDER=$(pwd)`
+3. `git clone --depth 1 --branch InfoSys https://github.com/echr-od/ECHR-OD_process.git`
+4. `cd ECHR-OD_process`
+5. `docker build -f Dockerfile -t echr_build .`
+6. (Windows only) `dos2unix entrypoint.sh`
+7. `docker run -ti --mount src=$(pwd),dst=/tmp/echr_process/,type=bind echr_build build --workflow local --doc_ids ./build_desc/InfoSys_cases.txt`
+8. `cd ..`
+9. `git clone --depth 1 --branch InfoSys https://github.com/echr-od/ECHR-OD_predictions.git`
+10. `cd ECHR-OD_predictions`  
+11. `docker build -f Dockerfile -t echr_experiments .`  
+12. (Windows only) `dos2unix entrypoint.sh`   
+13. `docker run -it --rm --mount src=$(pwd),dst=/tmp/echr_experiments/,type=bind --mount src=$ECHR_FOLDER/ECHR-OD_process/build/echr_database/,dst=/tmp/echr_experiments/data/input/,type=bind echr_experiments run binary`
+14. `docker run -it --rm --mount src=$(pwd),dst=/tmp/echr_experiments/,type=bind --mount src=$ECHR_FOLDER/ECHR-OD_process/build/echr_database/,dst=/tmp/echr_experiments/data/input/,type=bind echr_experiments run multiclass`
+15. `docker run -it --rm --mount src=$(pwd),dst=/tmp/echr_experiments/,type=bind --mount src=$ECHR_FOLDER/ECHR-OD_process/build/echr_database/,dst=/tmp/echr_experiments/data/input/,type=bind echr_experiments run multilabel`
+16. `docker run -it --rm --mount src=$(pwd),dst=/tmp/echr_experiments/,type=bind --mount src=$ECHR_FOLDER/ECHR-OD_process/build/echr_database/,dst=/tmp/echr_experiments/data/input/,type=bind echr_experiments analyze binary`
+17. `docker run -it --rm --mount src=$(pwd),dst=/tmp/echr_experiments/,type=bind --mount src=$ECHR_FOLDER/ECHR-OD_process/build/echr_database/,dst=/tmp/echr_experiments/data/input/,type=bind echr_experiments analyze multiclass`
+18. `docker run -it --rm --mount src=$(pwd),dst=/tmp/echr_experiments/,type=bind --mount src=$ECHR_FOLDER/ECHR-OD_process/build/echr_database/,dst=/tmp/echr_experiments/data/input/,type=bind echr_experiments analyze multilabel`
 
 # Dataset via ECHR_Process
 
