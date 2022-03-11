@@ -1,4 +1,4 @@
-This guide aims at reproducing the experiements on the European Court of Human Rights Open Data.
+This guide aims at reproducing the experiments on the European Court of Human Rights Open Data.
 There are two distinct components:
 1. The dataset, generated from scratch by retrieving the documents from HUDOC,
 2. The predictions, obtained by training several algorithms on the dataset
