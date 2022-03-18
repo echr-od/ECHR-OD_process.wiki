@@ -26,6 +26,7 @@ For Windows, please prepend `docker run` commands with `winpty`.
 16. `docker run -it --rm --mount src=$(pwd),dst=/tmp/echr_experiments/,type=bind --mount src=$ECHR_FOLDER/ECHR-OD_process/build/echr_database/,dst=/tmp/echr_experiments/data/input/,type=bind echr_experiments analyze binary`
 17. `docker run -it --rm --mount src=$(pwd),dst=/tmp/echr_experiments/,type=bind --mount src=$ECHR_FOLDER/ECHR-OD_process/build/echr_database/,dst=/tmp/echr_experiments/data/input/,type=bind echr_experiments analyze multiclass`
 18. `docker run -it --rm --mount src=$(pwd),dst=/tmp/echr_experiments/,type=bind --mount src=$ECHR_FOLDER/ECHR-OD_process/build/echr_database/,dst=/tmp/echr_experiments/data/input/,type=bind echr_experiments analyze multilabel`
+19. `docker run -it --rm --mount src=$(pwd),dst=/tmp/echr_experiments/,type=bind --mount src=$ECHR_FOLDER/ECHR-OD_process/build/echr_database/,dst=/tmp/echr_experiments/data/input/,type=bind echr_experiments reports`
 
 # Dataset via ECHR_Process
 
@@ -70,12 +71,16 @@ docker run -it --rm --mount src=$(pwd),dst=/tmp/echr_experiments/,type=bind --mo
 where `<ECHR_OD_BUILD>` is the **absolute** path to ECHR-OD build to use and `<task>` is the classification task to solve among `binary`, `multiclass` and `multilabel`.
 
 
-To run the experiments:
+To analyze the experiments:
 ```
 docker run -it --rm --mount src=$(pwd),dst=/tmp/echr_experiments/,type=bind --mount src=<ECHR_OD_BUILD>,dst=/tmp/echr_experiments/data/input/,type=bind echr_experiments analyze <task>
 ```
 where `<ECHR_OD_BUILD>` and `<task>` are as defined above.
 
+To generate the final report:
+```
+docker run -it --rm --mount src=$(pwd),dst=/tmp/echr_experiments/,type=bind --mount src=$ECHR_FOLDER/ECHR-OD_process/build/echr_database/,dst=/tmp/echr_experiments/data/input/,type=bind echr_experiments reports
+```
 
 For instance, assuming the build is located at `/home/aquemy/projects/echr-od/ECHR-OD_process/build/InfoSys/`, to run the binary classification experiments, one would use:
 
