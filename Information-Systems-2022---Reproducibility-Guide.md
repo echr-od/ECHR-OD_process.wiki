@@ -3,8 +3,16 @@ There are two distinct components:
 1. The dataset, generated from scratch by retrieving the documents from HUDOC,
 2. The predictions, obtained by training several algorithms on the dataset
 
-# Fast guide
+# Requirements
 
+Combined, the dataset generation and experiments require around 50GB storage.   
+A minimal amount of 16GB RAM is required to generate the datasets.
+
+
+Git and Docker needs to be installed regardless the operating system.    
+For Windows, we tested the procedure using [Docker Desktop](https://docs.docker.com/desktop/windows/install/) and Git Bash. Git Bash is integrated to  [*Git for Windows*](https://gitforwindows.org/). 
+
+# Fast guide
 
 For Windows, please prepend `docker run` commands with `winpty`.
 
